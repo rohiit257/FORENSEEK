@@ -1,0 +1,24 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+python-magic==0.4.27; sys_platform != "win32"
+python-magic-bin==0.4.14; sys_platform == "win32"
+Pillow==11.1.0
+ffmpeg-python==0.2.0
+librosa==0.10.2.post1
+soundfile==0.13.1
+pydantic==2.10.4
+pydantic-settings==2.7.0
+asyncpg==0.30.0
+httpx==0.28.1
+groq==0.15.0
+transformers==4.47.1
+torch==2.5.1
+torchvision==0.20.1
+numpy==2.2.1
+scipy==1.15.0
+PyPDF2==3.0.1
+python-docx==1.1.2
+reportlab==4.2.5
+websockets==14.1
+aiofiles==24.1.0

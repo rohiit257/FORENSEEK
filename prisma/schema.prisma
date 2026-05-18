@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Job {
+  id                String    @id @default(uuid()) @db.Uuid
+  filename          String
+  filePath          String    @map("file_path")
+  fileType          String    @map("file_type")
+  mimeType          String?   @map("mime_type")
+  status            String    @default("queued")
+  progressPercent   Int       @default(0) @map("progress_percent")
+  progressStage     String?   @map("progress_stage")
+  reportJson        Json?     @map("report_json")
+  fileHashSha256    String?   @map("file_hash_sha256")
+  blockchainTxHash  String?   @map("blockchain_tx_hash")
+  errorMessage      String?   @map("error_message")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  completedAt       DateTime? @map("completed_at")
+
+  @@index([status])
+  @@index([createdAt(sort: Desc)])
+  @@map("jobs")
+}
